@@ -10,9 +10,7 @@ import OutOfStockBadge from './OutOfStockBadge'
 // désactivé, fiche produit, blocage du panier) s'adapte automatiquement.
 export const OUT_OF_STOCK_SLUGS = [
   'trace-meuble-1-50',
-  'papier-a1',
-  'carton-plume-5mm',
-  'raisin',
+  'carton-plume-3mm',
   'crayon-brosse',
   'papier-transparent-a3',
 ]
