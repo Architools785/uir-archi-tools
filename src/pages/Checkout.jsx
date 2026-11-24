@@ -7,6 +7,8 @@ import FulfillmentSelector from '../components/FulfillmentSelector'
 import PromoCodeField from '../components/PromoCodeField'
 import OutOfStockBadge, { OutOfStockNotice } from '../components/OutOfStockBadge'
 import { loadCustomerProfile, saveCustomerProfile, clearCustomerProfile, profileFirstName } from '../data/customerProfile'
+import { ORDERS_PAUSED } from '../config/orders'
+import { OrdersPausedNotice } from '../components/OrdersPaused'
 
 const fieldStyle = {
   width: '100%',
@@ -119,7 +121,8 @@ export default function Checkout() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (hasOutOfStockItems) return
+    // Commandes suspendues : rien n'est envoyé à Formspree.
+    if (ORDERS_PAUSED || hasOutOfStockItems) return
     setSubmitError('')
     setIsSubmitting(true)
 
@@ -523,6 +526,9 @@ export default function Checkout() {
             </p>
           )}
 
+          {ORDERS_PAUSED ? (
+            <OrdersPausedNotice />
+          ) : (
           <motion.button
             type="submit"
             disabled={isSubmitting || hasOutOfStockItems}
@@ -543,6 +549,7 @@ export default function Checkout() {
           >
             {isSubmitting ? 'Envoi en cours...' : hasOutOfStockItems ? 'Retire les produits en rupture' : 'Confirmer la commande'}
           </motion.button>
+          )}
         </motion.form>
       </div>
     </section>

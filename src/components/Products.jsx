@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useMotionValue, useSpring, useTransform, useM
 import { Link } from 'react-router-dom'
 import ShippingBanner from './ShippingBanner'
 import OutOfStockBadge from './OutOfStockBadge'
+import { ORDERS_PAUSED } from '../config/orders'
 
 // ─── Gestion du stock ───
 // Seul endroit à modifier : ajoute le slug d'un produit ici pour le mettre en
@@ -321,7 +322,7 @@ function TiltCard({ product, index }) {
                 textDecoration: 'none', cursor: 'pointer',
               }}
             >
-              Commander
+              {ORDERS_PAUSED ? 'Voir le produit' : 'Commander'}
             </Link>
           )}
         </div>

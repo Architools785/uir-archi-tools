@@ -2,6 +2,8 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { ORDERS_PAUSED } from '../config/orders'
+import { WhatsAppOrderButton } from './OrdersPaused'
 
 const MotionLink = motion(Link)
 
@@ -208,6 +210,9 @@ export default function HowToOrder() {
           transition={{ duration: 0.5, delay: 0.6 }}
           style={{ textAlign: 'center', marginTop: '68px' }}
         >
+          {ORDERS_PAUSED ? (
+            <WhatsAppOrderButton size="lg" style={{ fontSize: '18px', padding: '18px 42px', whiteSpace: 'normal' }} />
+          ) : (
           <MotionLink
             to="/shop"
             style={{
@@ -223,6 +228,7 @@ export default function HowToOrder() {
           >
             Commander maintenant
           </MotionLink>
+          )}
         </motion.div>
       </div>
     </section>

@@ -5,6 +5,8 @@ import FreeShippingProgress from '../components/FreeShippingProgress'
 import FulfillmentSelector from '../components/FulfillmentSelector'
 import PromoCodeField from '../components/PromoCodeField'
 import OutOfStockBadge, { OutOfStockNotice } from '../components/OutOfStockBadge'
+import { ORDERS_PAUSED } from '../config/orders'
+import { OrdersPausedNotice } from '../components/OrdersPaused'
 
 const QUANTITIES = Array.from({ length: 20 }, (_, i) => i + 1)
 
@@ -341,6 +343,11 @@ export default function Cart() {
               </div>
             )}
 
+            {ORDERS_PAUSED ? (
+              <div style={{ marginTop: '24px' }}>
+                <OrdersPausedNotice />
+              </div>
+            ) : (
             <motion.button
               type="button"
               onClick={() => { if (!hasOutOfStockItems) navigate('/finaliser-commande') }}
@@ -364,6 +371,7 @@ export default function Cart() {
             >
               Passer la commande →
             </motion.button>
+            )}
           </>
         )}
       </div>

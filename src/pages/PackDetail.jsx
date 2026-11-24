@@ -6,6 +6,8 @@ import PackPrice from '../components/PackPrice'
 import OutOfStockBadge from '../components/OutOfStockBadge'
 import { useCart } from '../context/CartContext'
 import Toast from '../components/Toast'
+import { ORDERS_PAUSED } from '../config/orders'
+import { WhatsAppOrderButton } from '../components/OrdersPaused'
 
 const QUANTITIES = Array.from({ length: 10 }, (_, i) => i + 1)
 
@@ -71,7 +73,7 @@ export default function PackDetail() {
 
   const handleAddToCart = (e) => {
     e.preventDefault()
-    if (outOfStock) return
+    if (outOfStock || ORDERS_PAUSED) return
     addItem(cartProduct, quantity)
     setShowToast(true)
   }
@@ -251,7 +253,7 @@ export default function PackDetail() {
             </div>
           )}
 
-          <fieldset disabled={outOfStock} style={{ border: 'none', padding: 0, margin: 0, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px', opacity: outOfStock ? 0.5 : 1 }}>
+          <fieldset disabled={outOfStock || ORDERS_PAUSED} style={{ border: 'none', padding: 0, margin: 0, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px', opacity: outOfStock || ORDERS_PAUSED ? 0.5 : 1 }}>
             {option && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <span id="pack-option-label" style={labelStyle}>{option.label}</span>
@@ -344,6 +346,9 @@ export default function PackDetail() {
             </div>
           </fieldset>
 
+          {ORDERS_PAUSED && !outOfStock ? (
+            <WhatsAppOrderButton fullWidth size="lg" style={{ marginTop: '8px' }} />
+          ) : (
           <motion.button
             type="submit"
             disabled={outOfStock}
@@ -364,7 +369,9 @@ export default function PackDetail() {
           >
             {outOfStock ? 'Indisponible' : <><CartIcon />Ajouter au panier</>}
           </motion.button>
+          )}
 
+          {!ORDERS_PAUSED && (
           <Link
             to="/panier"
             style={{
@@ -377,6 +384,7 @@ export default function PackDetail() {
           >
             Voir mon panier et passer la commande →
           </Link>
+          )}
         </motion.form>
       </div>
 

@@ -3,6 +3,8 @@ import { useEffect } from 'react'
 import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import { OrdersPausedBanner } from './components/OrdersPaused'
+import { ORDERS_PAUSED } from './config/orders'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
 import Boutique from './pages/Boutique'
@@ -29,6 +31,7 @@ function App() {
       <ScrollToTop />
       <ScrollProgress />
       <Navbar />
+      {ORDERS_PAUSED && <OrdersPausedBanner />}
       <main>
         <Routes>
           <Route path="/" element={<Home />} />

@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
+import { ORDERS_PAUSED, WHATSAPP_ORDER_LINK } from '../config/orders'
+import { WhatsAppIcon } from './OrdersPaused'
 
 const MotionLink = motion(Link)
 
@@ -123,6 +125,26 @@ export default function Navbar() {
           )}
         </MotionLink>
 
+        {ORDERS_PAUSED ? (
+          <motion.a
+            href={WHATSAPP_ORDER_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '6px',
+              background: '#FFD600', color: '#06071E',
+              fontFamily: 'Outfit, sans-serif', fontWeight: 800, fontSize: '14px',
+              padding: '8px 14px', borderRadius: '100px',
+              boxShadow: '0 0 20px rgba(255,214,0,0.3)',
+              textDecoration: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
+            }}
+            whileHover={reduce ? {} : { scale: 1.06, boxShadow: '0 0 35px rgba(255,214,0,0.5)' }}
+            whileTap={reduce ? {} : { scale: 0.96 }}
+          >
+            <WhatsAppIcon size={15} />
+            Commander<span className="nav-wa-extra">&nbsp;sur WhatsApp</span>
+          </motion.a>
+        ) : (
         <MotionLink
           to="/boutique"
           style={{
@@ -138,6 +160,7 @@ export default function Navbar() {
         >
           Commander
         </MotionLink>
+        )}
       </div>
     </motion.nav>
   )

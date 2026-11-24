@@ -224,3 +224,52 @@ button {
 .pack-card:focus-visible .pack-card-image {
   transform: scale(1.05);
 }
+
+/* ─── Bannière « commandes suspendues » (ORDERS_PAUSED, src/config/orders.js) ─── */
+.orders-paused-banner {
+  margin-top: 64px; /* hauteur de la navbar fixe */
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  padding: 16px 24px;
+  background: linear-gradient(90deg, #0B0C35, #1A1BA0 50%, #0B0C35);
+  border-bottom: 2px solid #FFD600;
+  box-shadow: 0 0 30px rgba(255,214,0,0.18);
+  text-align: center;
+}
+
+.orders-paused-banner-text {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #fff;
+  max-width: 640px;
+}
+
+.wa-order-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wa-order-btn:hover,
+.wa-order-btn:focus-visible {
+  transform: scale(1.04);
+  box-shadow: 0 0 50px rgba(255,214,0,0.55) !important;
+}
+
+@media (max-width: 640px) {
+  .orders-paused-banner {
+    flex-direction: column;
+    padding: 14px 16px;
+  }
+  .orders-paused-banner-text {
+    font-size: 14px;
+  }
+  .nav-wa-extra {
+    display: none;
+  }
+}

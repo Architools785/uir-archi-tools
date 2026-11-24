@@ -5,6 +5,8 @@ import { PRODUCTS, isOutOfStock } from '../components/Products'
 import OutOfStockBadge from '../components/OutOfStockBadge'
 import { useCart } from '../context/CartContext'
 import Toast from '../components/Toast'
+import { ORDERS_PAUSED } from '../config/orders'
+import { WhatsAppOrderButton } from '../components/OrdersPaused'
 
 const QUANTITIES = Array.from({ length: 10 }, (_, i) => i + 1)
 
@@ -89,7 +91,7 @@ export default function Order() {
 
   const handleAddToCart = (e) => {
     e.preventDefault()
-    if (outOfStock) return
+    if (outOfStock || ORDERS_PAUSED) return
     addItem(cartProduct, quantity)
     setShowToast(true)
   }
@@ -264,7 +266,7 @@ export default function Order() {
             </div>
           )}
 
-          <fieldset disabled={outOfStock} style={{ border: 'none', padding: 0, margin: 0, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px', opacity: outOfStock ? 0.5 : 1 }}>
+          <fieldset disabled={outOfStock || ORDERS_PAUSED} style={{ border: 'none', padding: 0, margin: 0, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '20px', opacity: outOfStock || ORDERS_PAUSED ? 0.5 : 1 }}>
           {retail && (
             <div role="radiogroup" aria-label="Mode d'achat" style={{
               display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px',
@@ -395,6 +397,9 @@ export default function Order() {
           </div>
           </fieldset>
 
+          {ORDERS_PAUSED && !outOfStock ? (
+            <WhatsAppOrderButton fullWidth size="lg" style={{ marginTop: '8px' }} />
+          ) : (
           <motion.button
             type="submit"
             disabled={outOfStock}
@@ -415,7 +420,9 @@ export default function Order() {
           >
             {outOfStock ? 'Indisponible' : <><CartIcon />{product.ctaLabel || 'Ajouter au panier'}</>}
           </motion.button>
+          )}
 
+          {!ORDERS_PAUSED && (
           <Link
             to="/panier"
             style={{
@@ -428,6 +435,7 @@ export default function Order() {
           >
             Voir mon panier et passer la commande →
           </Link>
+          )}
         </motion.form>
       </div>
 
