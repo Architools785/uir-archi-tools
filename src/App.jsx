@@ -5,6 +5,8 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import { OrdersPausedBanner } from './components/OrdersPaused'
 import { ORDERS_PAUSED } from './config/orders'
+import ForlikIntro from './components/ForlikIntro'
+import { INTRO_ENABLED } from './config/forlik'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
 import Boutique from './pages/Boutique'
@@ -28,6 +30,7 @@ function ScrollToTop() {
 function App() {
   return (
     <>
+      {INTRO_ENABLED && <ForlikIntro />}
       <ScrollToTop />
       <ScrollProgress />
       <Navbar />
